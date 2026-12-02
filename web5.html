@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Govind Ahirwar | Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f5f6fb; --surface:#ffffff; --ink:#1f1d4a; --muted:#5b5a7e; --line:#dcdcee;
+  --saffron:#e8780f; --saffron-ink:#8a3f00; --soft:#fde9d2;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Hind','Segoe UI',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14132e;--surface:#1d1c42;--ink:#f1f0ff;--muted:#b4b3d6;--line:#34336a;--saffron:#ff9a3c;--saffron-ink:#ffc48a;--soft:#3a2a22}
+}
+:root[data-theme="dark"]{--bg:#14132e;--surface:#1d1c42;--ink:#f1f0ff;--muted:#b4b3d6;--line:#34336a;--saffron:#ff9a3c;--saffron-ink:#ffc48a;--soft:#3a2a22}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:.5rem}
+section{padding:72px 0}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 32px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font:800 1.25rem var(--display);text-decoration:none}
+.brand span{color:var(--saffron)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav li a{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+nav li a:hover{background:var(--soft)}
+nav li a.active{background:var(--saffron);color:#1a0d00}
+.menu-btn{display:none;place-items:center;width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;display:block;color:var(--saffron)}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:44ch;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;font:700 1rem var(--display);text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.btn.primary{background:var(--saffron);border-color:var(--saffron);color:#1a0d00;box-shadow:0 4px 0 var(--saffron-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.primary):hover{background:var(--soft)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+
+/* reel frame: the memorable element */
+.phone{width:min(100%,290px);margin:0 auto;aspect-ratio:9/16;border:10px solid var(--ink);border-radius:34px;background:#0e0d24;overflow:hidden;position:relative;box-shadow:12px 12px 0 var(--saffron)}
+.phone video,.slot video{width:100%;height:100%;object-fit:cover;display:block;background:#0e0d24}
+.empty{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;padding:20px;color:#fff;background:linear-gradient(160deg,#2b2866,#0e0d24)}
+.empty b{font:700 1.1rem var(--display)}
+.empty small{color:#c9c8ea;line-height:1.4}
+.loaded .empty{display:none}
+.pick{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--saffron);color:#1a0d00;font:700 .9rem var(--display);cursor:pointer;border:0}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+.photo{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--saffron);background:var(--soft)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo label{position:absolute;left:0;right:0;bottom:0;padding:8px;text-align:center;background:rgba(20,19,46,.82);color:#fff;font-size:.85rem;cursor:pointer}
+.about p{max-width:62ch;margin:0 0 1rem}
+.quote{border-left:5px solid var(--saffron);padding:4px 0 4px 18px;margin:24px 0 0;font:700 1.25rem/1.35 var(--display);max-width:34ch}
+
+/* skills */
+.skills{background:var(--surface);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.skill{border-top:4px solid var(--saffron);padding:16px 0 0}
+.skill h3{font-size:1.25rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.skill .ic{width:1.5em;height:1.5em;color:var(--saffron)}
+.skill p{margin:0;color:var(--muted)}
+
+/* reels */
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.slot{aspect-ratio:9/16;border-radius:16px;overflow:hidden;position:relative;background:#0e0d24;border:1px solid var(--line)}
+
+/* contact */
+.contact ul{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.contact li a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:18px 20px;border:2px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;font-weight:500;transition:border-color .15s,transform .15s}
+.contact li a:hover{border-color:var(--saffron);transform:translateY(-2px)}
+.contact li b{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.contact li b .ic{color:var(--saffron);width:1.4em;height:1.4em}
+.contact li span{color:var(--muted);overflow-wrap:anywhere}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+/* JS features: theme toggle, reveal, form, back-to-top */
+.actions{display:flex;gap:8px}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.icon-btn:hover{background:var(--soft)}
+.sun{display:none}
+:root[data-theme="dark"] .sun{display:block}
+:root[data-theme="dark"] .moon{display:none}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+.form{display:grid;gap:14px;max-width:620px;margin-top:8px}
+.form h3{font-size:1.5rem}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field input,.field textarea{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:3px solid var(--saffron);outline-offset:2px;border-color:var(--saffron)}
+.field.bad input,.field.bad textarea{border-color:#c62f2a}
+.err{color:#c62f2a;font-size:.92rem;min-height:1.3em}
+.status{font-weight:600;min-height:1.4em}
+.status.ok{color:#1f7a3d}
+:root[data-theme="dark"] .err{color:#ff9a94}
+:root[data-theme="dark"] .field.bad input,:root[data-theme="dark"] .field.bad textarea{border-color:#ff9a94}
+:root[data-theme="dark"] .status.ok{color:#7be3a0}
+.form .btn{justify-self:start}
+.totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--saffron);color:#1a0d00;border:0;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15}
+.totop.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* projects, education, resume, polish */
+[hidden]{display:none!important}
+.progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--saffron);z-index:30}
+.eyebrow{font:700 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--saffron-ink);margin:0 0 8px}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(620px 320px at 88% 8%,var(--soft),transparent 70%)}
+nav .wrap{max-width:1200px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);border-color:var(--saffron);box-shadow:0 14px 0 -6px var(--soft)}
+.card-top{height:120px;display:grid;place-items:center;background:linear-gradient(135deg,#1f1d4a,#3b3891);position:relative;overflow:hidden}
+.card-top::after{content:"";position:absolute;right:-24px;bottom:-48px;width:130px;height:130px;border-radius:50%;background:#ff9a3c;opacity:.25}
+.card-top .ic{width:52px;height:52px;color:#ff9a3c;stroke-width:1.6;position:relative;z-index:1}
+.card-body{display:flex;flex-direction:column;gap:12px;padding:20px;flex:1}
+.card h3{font-size:1.35rem}
+.card p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--saffron-ink)}
+.card-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.btn.sm{padding:9px 16px;font-size:.92rem;border-radius:10px;gap:8px}
+.btn.off{opacity:.55;cursor:not-allowed;border-style:dashed}
+.btn.off:hover{transform:none;background:transparent}
+.education{background:var(--surface);border-block:1px solid var(--line)}
+.timeline{list-style:none;margin:0;padding:0 0 0 30px;position:relative;display:grid;gap:20px;max-width:760px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+.tl-item{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.tl-item::before{content:"";position:absolute;left:-30px;top:24px;width:17px;height:17px;border-radius:50%;background:var(--saffron);border:3px solid var(--surface)}
+.tl-item.todo{border-style:dashed;color:var(--muted)}
+.tl-item h3{font-size:1.2rem}
+.tl-item p{margin:4px 0 0}
+.tl-item .tl-meta{color:var(--saffron-ink);font-weight:600;font-size:.95rem}
+.resume-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding:22px 24px;border-radius:18px;background:var(--ink);color:var(--bg);max-width:760px}
+.resume-card h3{font-size:1.3rem}
+.resume-card p{margin:4px 0 0;opacity:.85}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:0;padding:0}
+.foot-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.foot-links a:hover{color:var(--saffron-ink)}
+@media (min-width:761px) and (max-width:1240px){nav li a .ic{display:none}nav li a{padding:8px 11px}}
+.contact li a.soon{opacity:.6;border-style:dashed;cursor:not-allowed}
+.contact li a.soon:hover{transform:none;border-color:var(--line)}
+@media (min-width:761px) and (max-width:1000px){
+  .menu-btn{display:grid}
+  nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 14px}
+  nav ul.open{display:flex}
+  nav li a{padding:13px 14px;border-radius:12px}
+  nav li a .ic{display:block}
+}
+@media (max-width:760px){
+  section{padding:52px 0}
+  .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:36px}
+  .photo{max-width:220px}
+  .menu-btn{display:grid}
+  nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 14px}
+  nav ul.open{display:flex}
+  nav li a{padding:13px 14px;border-radius:12px}
+}
+@media (min-width:761px) and (max-width:1024px){
+  .hero .wrap{gap:28px}
+  .phone{width:min(100%,250px)}
+  .about .wrap{grid-template-columns:200px 1fr;gap:32px}
+  nav li a{padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13a3 3 0 016 0v4"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+</defs></svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home">Govind<span>.</span></a>
+    <ul id="menu">
+      <li><a href="#home"><svg class="ic"><use href="#i-home"/></svg>Home</a></li>
+      <li><a href="#about"><svg class="ic"><use href="#i-user"/></svg>About me</a></li>
+      <li><a href="#skills"><svg class="ic"><use href="#i-bolt"/></svg>Skills</a></li>
+      <li><a href="#projects"><svg class="ic"><use href="#i-folder"/></svg>Projects</a></li>
+      <li><a href="#education"><svg class="ic"><use href="#i-cap"/></svg>Education</a></li>
+      <li><a href="#reels"><svg class="ic"><use href="#i-play"/></svg>Videos</a></li>
+      <li><a href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Contact</a></li>
+    </ul>
+    <div class="actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"><svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Govind Ahirwar<em>Reels that hold attention in three seconds.</em></h1>
+      <p>I make short videos that tell a meaningful story, inspire people, and get shared. I also run RichInd, a learning space with courses and notes.</p>
+      <div class="btns">
+        <a class="btn primary" href="#reels"><svg class="ic"><use href="#i-play"/></svg>Watch my videos</a>
+        <a class="btn" href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Get in touch</a>
+        <button class="btn" type="button" data-resume hidden><svg class="ic"><use href="#i-download"/></svg>Resume</button>
+      </div>
+    </div>
+    <div class="phone slotbox" id="heroReel">
+      <video controls playsinline preload="none" aria-label="Featured reel"></video>
+      <div class="empty">
+        <b>Featured reel</b>
+        <small>Pick a video from your device to play it here.</small>
+        <label class="pick">Choose video<input type="file" accept="video/*"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="photo">
+      <img id="profileImg" alt="Profile photo of Govind Ahirwar" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23fde9d2'/%3E%3Ccircle cx='100' cy='78' r='36' fill='%23e8780f'/%3E%3Cpath d='M30 200c0-44 32-70 70-70s70 26 70 70z' fill='%231f1d4a'/%3E%3C/svg%3E">
+      <label>Change photo<input type="file" accept="image/*" id="photoInput"></label>
+    </div>
+    <div>
+      <p class="eyebrow">01 · About</p>
+      <h2>About me</h2>
+      <p>I'm Govind, a content creator and the founder of RichInd. My work is built around one idea: a good Reel is short, honest, and leaves the viewer a little better than it found them.</p>
+      <p>Most of my stories are about values: choosing truth when lying seems easier, kindness when the world gets harsh, and humility in service. Devotion, to me, means letting your character and actions speak.</p>
+      <p class="quote">Follow the path of truth. Serve with humility. Live with courage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">02 · Skills</p>
+    <h2>Skills</h2>
+    <p class="lead">What I bring to a project.</p>
+    <div class="grid">
+      <div class="skill"><h3><svg class="ic"><use href="#i-video"/></svg>Short-form video</h3><p>Reels built around a strong first three seconds and a clear message.</p></div>
+      <div class="skill"><h3><svg class="ic"><use href="#i-pen"/></svg>Storytelling</h3><p>Scripts that turn values and everyday lessons into stories people share.</p></div>
+      <div class="skill"><h3><svg class="ic"><use href="#i-book"/></svg>Teaching content</h3><p>Courses and notes in Chemistry, Maths, Physics, and English through RichInd.</p></div>
+      <div class="skill"><h3><svg class="ic"><use href="#i-code"/></svg>Web basics</h3><p>HTML and CSS for building and maintaining my own sites.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">03 · Projects</p>
+    <h2>Projects</h2>
+    <p class="lead">Things I have built or am building.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><svg class="ic"><use href="#i-leaf"/></svg></div>
+        <div class="card-body">
+          <h3>Soil Mates</h3>
+          <p>An app that connects farmers and consumers directly, with Gemini AI integration. In-app chat and map directions are planned next.</p>
+          <ul class="tags"><li>Mobile app</li><li>Gemini AI</li></ul>
+          <div class="card-links">
+            <a class="btn sm" href="https://github.com/govindahirwat68-lgtm" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
+            <!-- Live demo is optional. To add one: <a class="btn sm primary" href="https://..." target="_blank" rel="noopener">Live demo</a> -->
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><svg class="ic"><use href="#i-book"/></svg></div>
+        <div class="card-body">
+          <h3>RichInd Learning Website</h3>
+          <p>A learning website with courses and notes in Chemistry, Maths, Physics and English, plus a Reels showcase.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li></ul>
+          <div class="card-links">
+            <a class="btn sm" href="https://github.com/govindahirwat68-lgtm" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><svg class="ic"><use href="#i-code"/></svg></div>
+        <div class="card-body">
+          <h3>Personal Portfolio</h3>
+          <p>A responsive portfolio with dark and light mode, scroll animations, a validated contact form and a video showcase.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="card-links">
+            <a class="btn sm" href="https://github.com/govindahirwat68-lgtm" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="wrap">
+    <p class="eyebrow">04 · Education</p>
+    <h2>Education</h2>
+    <p class="lead">Where I have learned and what I am learning.</p>
+    <ol class="timeline">
+      <li class="tl-item">
+        <h3>Web development basics</h3>
+        <p class="tl-meta">Self-learning | In progress</p>
+        <p>HTML, CSS and JavaScript, practised by building this portfolio.</p>
+      </li>
+      <li class="tl-item todo">
+        <h3>Your degree or course</h3>
+        <p class="tl-meta">School or college | Year</p>
+        <p>Add your education details here.</p>
+      </li>
+    </ol>
+    <div class="resume-card" id="resumeCard" hidden>
+      <div>
+        <h3>Want the full picture?</h3>
+        <p>Download my resume as a one-page PDF.</p>
+      </div>
+      <button class="btn primary" type="button" data-resume><svg class="ic"><use href="#i-download"/></svg>Download resume</button>
+    </div>
+  </div>
+</section>
+
+<section id="reels">
+  <div class="wrap">
+    <p class="eyebrow">05 · Videos</p>
+    <h2>Videos</h2>
+    <p class="lead">Choose a video file on your device for each slot to play it on the page.</p>
+    <div class="slots">
+      <div class="slot slotbox"><video controls playsinline preload="none" aria-label="Reel 1"></video><div class="empty"><b>Reel 1</b><label class="pick">Choose video<input type="file" accept="video/*"></label></div></div>
+      <div class="slot slotbox"><video controls playsinline preload="none" aria-label="Reel 2"></video><div class="empty"><b>Reel 2</b><label class="pick">Choose video<input type="file" accept="video/*"></label></div></div>
+      <div class="slot slotbox"><video controls playsinline preload="none" aria-label="Reel 3"></video><div class="empty"><b>Reel 3</b><label class="pick">Choose video<input type="file" accept="video/*"></label></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">06 · Contact</p>
+    <h2>Contact</h2>
+    <p class="lead">Want a Reel made or have a question? Reach out.</p>
+    <ul>
+      <li><a href="mailto:govindahirwat68@gmail.com"><b><svg class="ic"><use href="#i-mail"/></svg>Email</b><span>govindahirwat68@gmail.com</span></a></li>
+      <li><a href="tel:9770711436"><b><svg class="ic"><use href="#i-phone"/></svg>Phone</b><span>9770711436</span></a></li>
+      <li><a href="https://www.linkedin.com/in/govind-ahirwar" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-in"/></svg>LinkedIn</b><span>govind-ahirwar</span></a></li>
+      <li><a href="https://github.com/govindahirwat68-lgtm" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-github"/></svg>GitHub</b><span>govindahirwat68-lgtm</span></a></li>
+      <li><a href="https://www.instagram.com/govind_25x/" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-ig"/></svg>Instagram</b><span>@govind_25x</span></a></li>
+    </ul>
+    <form class="form" id="contactForm" novalidate>
+      <h3>Send me a message</h3>
+      <div class="field"><label for="fName">Name</label><input id="fName" name="name" type="text" autocomplete="name" aria-describedby="eName"><div class="err" id="eName" aria-live="polite"></div></div>
+      <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" aria-describedby="eEmail"><div class="err" id="eEmail" aria-live="polite"></div></div>
+      <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" aria-describedby="eMsg"></textarea><div class="err" id="eMsg" aria-live="polite"></div></div>
+      <button class="btn primary" type="submit"><svg class="ic"><use href="#i-send"/></svg>Send message</button>
+      <div class="status" id="formStatus" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Govind Ahirwar | RichInd</span>
+  <ul class="foot-links">
+    <li><a href="#home"><svg class="ic"><use href="#i-up"/></svg>Back to top</a></li>
+    <li><a href="https://www.linkedin.com/in/govind-ahirwar" target="_blank" rel="noopener"><svg class="ic"><use href="#i-in"/></svg>LinkedIn</a></li>
+    <li><a href="https://www.instagram.com/govind_25x/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg>Instagram</a></li>
+  </ul>
+</div></footer>
+<button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<script>
+document.querySelectorAll('.slotbox').forEach(function(box){
+  var input=box.querySelector('input[type=file]'), video=box.querySelector('video');
+  input.addEventListener('change',function(){
+    var f=input.files&&input.files[0];
+    if(!f)return;
+    video.src=URL.createObjectURL(f);
+    box.classList.add('loaded');
+    video.play().catch(function(){});
+  });
+});
+document.getElementById('photoInput').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];
+  if(f)document.getElementById('profileImg').src=URL.createObjectURL(f);
+});
+var menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+function setMenu(o){menu.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.querySelector('use').setAttribute('href',o?'#i-close':'#i-menu')}
+menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+var links=[].slice.call(menu.querySelectorAll('a'));
+links.forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)});
+
+/* 1. Dark/light toggle: saves the choice, falls back to the device setting */
+var root=document.documentElement,themeBtn=document.getElementById('themeBtn');
+var savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+function applyTheme(t){root.setAttribute('data-theme',t);themeBtn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')}
+applyTheme(savedTheme||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+themeBtn.addEventListener('click',function(){
+  var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  applyTheme(next);try{localStorage.setItem('theme',next)}catch(e){}
+});
+
+/* 2. Scroll animations: fade items in once as they enter the screen */
+root.classList.add('js');
+var revealEls=document.querySelectorAll('main h2,.eyebrow,.lead,.skill,.card,.tl-item,.resume-card,.slot,.contact li,.about .photo,.about p,.about .quote,.form');
+revealEls.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*70)+'ms'});
+var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.15});
+revealEls.forEach(function(el){ro.observe(el)});
+
+/* 3. Smooth scrolling that stops below the sticky nav, plus back-to-top */
+var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href').slice(1),target=document.getElementById(id);
+    if(!target)return;
+    e.preventDefault();
+    var navH=document.querySelector('nav').offsetHeight;
+    window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-navH+1,behavior:reduceMotion?'auto':'smooth'});
+    try{history.replaceState(null,'','#'+id)}catch(err){}
+  });
+});
+var toTop=document.getElementById('toTop');
+window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.scrollY>600)},{passive:true});
+toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'})});
+
+/* 4. Contact form validation: one rule per field, errors shown under the field */
+var form=document.getElementById('contactForm'),statusEl=document.getElementById('formStatus');
+var rules={
+  name:function(v){return v.trim().length<2?'Enter your name (at least 2 characters).':''},
+  email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Enter a valid email, like name@example.com.'},
+  message:function(v){return v.trim().length<10?'Write a message of at least 10 characters.':''}
+};
+function check(input){
+  var msg=rules[input.name](input.value),field=input.closest('.field');
+  field.classList.toggle('bad',!!msg);
+  field.querySelector('.err').textContent=msg;
+  input.setAttribute('aria-invalid',msg?'true':'false');
+  return !msg;
+}
+form.querySelectorAll('input,textarea').forEach(function(inp){
+  inp.addEventListener('blur',function(){check(inp)});
+  inp.addEventListener('input',function(){if(inp.closest('.field').classList.contains('bad'))check(inp)});
+});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  statusEl.className='status';statusEl.textContent='';
+  var ok=true,first=null;
+  form.querySelectorAll('input,textarea').forEach(function(inp){if(!check(inp)){ok=false;if(!first)first=inp}});
+  if(!ok){first.focus();return}
+  var d=new FormData(form);
+  var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message');
+  statusEl.className='status ok';
+  statusEl.textContent='Thanks! Your email app is opening with your message ready to send. If nothing opens, email govindahirwat68@gmail.com directly.';
+  window.location.href='mailto:govindahirwat68@gmail.com?subject='+encodeURIComponent('Portfolio message from '+d.get('name'))+'&body='+encodeURIComponent(body);
+  form.reset();
+});
+
+/* 5. Reading progress bar */
+var bar=document.getElementById('progress');
+function updateBar(){var max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';}
+window.addEventListener('scroll',updateBar,{passive:true});updateBar();
+
+/* 6. Resume download: buttons appear only where the viewer can save files */
+var RESUME_B64="JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoR292aW5kIEFoaXJ3YXIpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjExMjkxMDQwNTIrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjExMjkxMDQwNTIrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKEdvdmluZCBBaGlyd2FyIC0gUmVzdW1lKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMzMwCj4+CnN0cmVhbQpHYXUwQj8jVCF0JjpNbS5SJj5nQGA6O1IkZlBgXTssVU1RXCdUaCNSVWhYQm1HVDVDMUdMcGVybyZEZ0Rga2FVVW08LyI0LFwkLTFJJTMzPEFkUSFCK25kdUghLkorZ2pZWyh1Xy9ddTFEdXMtOkBEImAia0RVQjQ2ZEgnSzAuJkBtIkFUWWMiUS4sOyVlN1VfTjU2W1UrKm4kLl1cIk5NI11iIUA1MDc6T0ZCRG9WJiVwOEJuNkheI0c5XzpEOV03Sl1FX2tkVy9IOklkTyFhO2BwaiI8cysxNVItJ3U1InQtM09YN2oxNiJJQis8LT9FckZWbWE1ZSZUQklZc2YpaTdKITtTdSRcV2VIKkppKicpa2IlKVVWNE5TcF1nKk40JSZoYjJLREIjVCMxbGBCK2hAUUBmMEoyaHM8LTlMYUw6QWplZlFRbUYoK2o6O2RVRGNeO2MnJklNKCU5X2lvLzYpJmVhc19ybEJBMWNWZSk8QjokOURYQyZXPWhpcWZpOTtVbEJkX10yO084bmJUP2JUbCdJXl9zciFTXHU9QyYxUnFYLTIwNlwqTS5YZ2EvS1ZcPk85WG0qWHIyMCticiIrYC4udV5BM0VXYnVuYWQnRyxyJicxSG5vNUI5a1JlJVshNnJIQk5uaGVFYUNPJCtFNmFyNFM0N3BiUj0hPHAvTCQ8L0BKTClqJ1g6cEI2MCk5XlJxKi09WS1BME9nI0NAYGJnLSs0JXMxS1xedDFnV2JuNWQ8X0FXPC50O1UwNCdIY3M3YlhSJlprWSpkU00tN1NAJyplbDwxZWl1YWVHZi0mV1JaaG0hMkIyZmQ6Omc5QUJmUTNUTCt0QlFvKkNLJ0A0WzpHUTtbdUo/aiN0Imkha1U/dWInIzxQZ1ZUMWtJSmdiVTRSTCUiWio3UFBsJklBL2FnXiFnY3RidSVdbShqMmBkYzpSbz8kZFo7Jj1EZE9sTGo0XSo/WmVtRCNdJDJXWEcjUDNgLUBlNnFkNyRxVTpqSVNbX3IpcDknY2kpLkskWS1ePWBpQTkjUGxHRy83LiVccSNqKVU/KVExW0ZDZ0ZeXFM5QiM8Y1BnY3Q2RWo2Q2NXOTQ9L2ZXIi4kVTRGRSMvKidNIjZtIWI4RlEqXlkzW3M3V11MLVFYR3RXJiRbRHE5XEJObHA6XThHYmlXJixLRipSLSswM0U7NEM8TTNwIiZhWGo8W1VdX2xPXTtTMlxOXFlYUi9ZSkJsW1dqYXFzPV9zWVB1I2tkO21WXFQnSE0kMzIiOEBHWG8xbiJPQFA1UkhkVGZTdGstUnFcXj9VW2JIK3JpMzhGc2QwZUgoKC8xYDxPJVdMKz9SXz86MXJtLzZfZ0AjRz4mcS1BaTZaNG5gJjhSNSRQZSdoPyhqPlBnMWYxOl88ciNoWEAiPFtIPDI1TUpIPkdBJl9jQ1xHPTdLNUxDWSw4VDI9J0xMQVo7a1kvJjtkV002MUtiWVUuSiwzUFtmJWNNMkRwbERnOkI1Mz41aiNbSiItQi9xO1BmaW1IUzhVLmxLaCooMklOaDRQLEVmXkQ+Y1UvZTdeQDgyYnBHLFo6RDQxXCFOXlZAOEZhMi9uN14zZlNMW2IoPnAvbVYpWTclUWYmRSU8RlA5JGZIc0F0ciNFImk5XG8lSWNEcjBMPFxoc3FySDJSXk5GLERlJTosQSstQTgjdT85PFFPMSM/V2FNQUVOSG1WIidjOFInZWc3XmtddF1TW3NQXV1xYV5Ebjgpc1lmdFlecVRUJn4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4ODMgMDAwMDAgbiAKMDAwMDAwMDk0MiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzwwYzQwNDM0MGQ5ODhmMTg1OTM3NzQ1N2NiMmRkNTcyOD48MGM0MDQzNDBkOTg4ZjE4NTkzNzc0NTdjYjJkZDU3Mjg+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjIzNjMKJSVFT0YK";
+if(window.claude&&window.claude.use){
+  window.claude.use('downloads').then(function(dl){
+    if(!dl){return;}
+    document.getElementById('resumeCard').hidden=false;
+    document.querySelectorAll('[data-resume]').forEach(function(btn){
+      btn.hidden=false;
+      btn.addEventListener('click',function(){
+        var bin=atob(RESUME_B64),bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i);}
+        dl.save({filename:'Govind-Ahirwar-Resume.pdf',data:bytes}).catch(function(){});
+      });
+    });
+  }).catch(function(){});
+}
+</script>
+</body>
+</html>
